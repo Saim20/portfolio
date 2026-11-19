@@ -197,44 +197,12 @@ html[data-persona="browsing"] [data-home-sections] > #stack {
     );
 }
 
-/* Homepage portrait. A full-width banner on small screens, a soft circle from 64rem up. */
+/* Homepage portrait. A full-width banner on small screens, a hard circle from 64rem up. */
 .hero {
   position: relative;
   isolation: isolate;
 }
 
-.hero-wash {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      36rem 28rem at 72% 42%,
-      color-mix(in oklab, var(--color-accent) 26%, transparent),
-      transparent 68%
-    ),
-    radial-gradient(
-      24rem 18rem at 18% 78%,
-      color-mix(in oklab, var(--color-warm) 16%, transparent),
-      transparent 64%
-    );
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
-}
-
-:root[data-theme="dark"] .hero-wash {
-  background:
-    radial-gradient(
-      36rem 28rem at 72% 42%,
-      color-mix(in oklab, var(--color-accent) 18%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      24rem 18rem at 18% 78%,
-      color-mix(in oklab, var(--color-warm) 12%, transparent),
-      transparent 66%
-    );
-}
 
 .hero-portrait {
   position: relative;
@@ -267,18 +235,18 @@ html[data-persona="browsing"] [data-home-sections] > #stack {
 .hero-copy {
   position: relative;
   z-index: 1;
-  margin-top: -2.75rem;
+  margin-top: 0.75rem;
   padding-bottom: 0.5rem;
 }
 
 /* Short phones: a shorter banner and tighter type so the actions clear the floating controls. */
 @media (width < 64rem) and (height <= 740px) {
   .hero-portrait {
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 12 / 5;
   }
 
   .hero-copy {
-    margin-top: -1.75rem;
+    margin-top: 0.5rem;
   }
 
   .hero-copy h1,
@@ -303,21 +271,12 @@ html[data-persona="browsing"] [data-home-sections] > #stack {
     width: min(32rem, 40vw);
     aspect-ratio: 1;
     margin: 0;
+    overflow: hidden;
     border-radius: 50%;
     translate: 0 -46%;
-    /* Fade runs from the rim inward. The face at the center stays translucent. */
-    mask-image: radial-gradient(
-      circle,
-      rgb(0 0 0 / 1) 45%,
-      rgb(0 0 0 / 0) 70%,
-      transparent 100%
-    );
-    -webkit-mask-image: radial-gradient(
-      circle,
-      rgb(0 0 0 / 1) 45%,
-      rgb(0 0 0 / 0) 70%,
-      transparent 100%
-    );
+    /* The phone banner fades along its bottom edge. The desktop crop is a solid circle. */
+    mask-image: none;
+    -webkit-mask-image: none;
   }
 
   .hero-portrait-img {
